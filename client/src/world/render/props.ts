@@ -143,12 +143,88 @@ function pineSprite(seed: number): PropSprite {
   return { canvas: c, ax: 14, ay: 45 };
 }
 
+/** Saguaro (tema deserto): tronco com braços, sombreado da esquerda para a direita. */
+function cactusSprite(seed: number): PropSprite {
+  const rng = mulberry32(seed);
+  const [c, ctx] = makeCanvas(30, 48);
+  shadowEllipse(ctx, 15, 45, 9, 2.5, 0.25);
+  const p = new Painter(ctx, 30, 48);
+  const tones = ['#2f6b45', '#3f8a52', '#56a462', '#7cc078'];
+  const outline = '#1f4632';
+  const col = (x0: number, w: number, y0: number, y1: number) => {
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x < x0 + w; x++) {
+        const round = y === y0 && (x === x0 || x === x0 + w - 1);
+        if (round) continue;
+        const edge = x === x0 || x === x0 + w - 1 || y === y0;
+        const k = x - x0;
+        p.set(x, y, edge ? outline : k <= 1 ? tones[3] : k === w - 2 ? tones[0] : (k % 2 === 0 ? tones[2] : tones[1]));
+      }
+    }
+  };
+  const top = 6 + Math.floor(rng() * 6);
+  // braços: altura e lado variam com a semente
+  const armL = rng() < 0.85;
+  const armR = rng() < 0.75;
+  if (armL) {
+    const ay = 24 + Math.floor(rng() * 6);
+    const at = ay - 8 - Math.floor(rng() * 5);
+    col(5, 5, at, ay + 2);
+    col(5, 8, ay, ay + 4);
+  }
+  if (armR) {
+    const ay = 20 + Math.floor(rng() * 8);
+    const at = ay - 6 - Math.floor(rng() * 6);
+    col(20, 5, at, ay + 2);
+    col(17, 8, ay, ay + 4);
+  }
+  col(11, 8, top, 45);
+  // espinhos
+  for (let i = 0; i < 10; i++) {
+    const y = top + 3 + Math.floor(rng() * (40 - top));
+    const x = rng() < 0.5 ? 10 : 19;
+    if (p.alpha(x, y) === 0) p.set(x, y, '#e9e1c4');
+  }
+  // flor no topo, às vezes
+  if (rng() < 0.4) {
+    p.set(14, top - 1, '#f28aa5');
+    p.set(15, top - 1, '#f2d14b');
+  }
+  p.flush();
+  return { canvas: c, ax: 15, ay: 45 };
+}
+
+/** Pera-espinhosa (palma) baixa: raquetes ovais empilhadas. */
+function pricklySprite(seed: number): PropSprite {
+  const rng = mulberry32(seed);
+  const [c, ctx] = makeCanvas(28, 30);
+  shadowEllipse(ctx, 14, 27, 10, 2.5, 0.24);
+  const p = new Painter(ctx, 28, 30);
+  const tones = ['#3d7a4e', '#4f9459', '#6aad66', '#93c97f'];
+  const pad = (cx: number, cy: number, rx: number, ry: number) => {
+    for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) {
+      for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+        const d = ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2;
+        if (d > 1) continue;
+        const light = -(x - cx) / rx * 0.5 - (y - cy) / ry * 0.6;
+        p.set(x, y, d > 0.72 ? '#234a34' : tones[light > 0.45 ? 3 : light > 0 ? 2 : light > -0.45 ? 1 : 0]);
+      }
+    }
+  };
+  pad(14, 21, 7, 6);
+  pad(8 + Math.floor(rng() * 3), 12, 4.5, 5);
+  pad(18 + Math.floor(rng() * 3), 10 + Math.floor(rng() * 3), 4.5, 5);
+  for (let i = 0; i < 3; i++) if (rng() < 0.7) p.set(6 + Math.floor(rng() * 16), 5 + Math.floor(rng() * 4), '#e8574a');
+  p.flush();
+  return { canvas: c, ax: 14, ay: 27 };
+}
+
 function bushSprite(seed: number): PropSprite {
   const rng = mulberry32(seed);
   const [c, ctx] = makeCanvas(22, 16);
   shadowEllipse(ctx, 11, 14, 9, 2, 0.22);
   const p = new Painter(ctx, 22, 16);
-  canopy(p, rng, 11, 9, 6, ['#34663f', '#47864c', '#62a45a', '#8cc66f'], '#264a36');
+  canopy(p, rng, 11, 9, 6, ['#5d6b47', '#76845a', '#93a06d', '#b5bf8c'], '#3e4a33');
   // florzinhas
   if (rng() < 0.6) {
     const col = ['#f2d14b', '#f28aa5', '#ffffff'][Math.floor(rng() * 3)];
@@ -191,7 +267,7 @@ function hedgeSprite(seed: number): PropSprite {
       if (x < 1 + r || x > 32 - r) continue;
       const edge = y === 3 || y === 13 || x === 1 + r || x === 32 - r;
       const light = -(y - 3) / 10 + (rng() - 0.5) * 0.6;
-      p.set(x, y, edge ? '#264a36' : light > 0 ? '#6aa956' : light > -0.4 ? '#4b8a45' : '#356b3c');
+      p.set(x, y, edge ? '#3e4a33' : light > 0 ? '#93a06d' : light > -0.4 ? '#76845a' : '#5d6b47');
     }
   }
   p.flush();
@@ -327,11 +403,12 @@ export function propSprite(prop: ExteriorProp): PropSprite {
   let s = cache.get(key);
   if (s) return s;
   switch (prop.kind) {
+    // Tema deserto: árvores viram saguaros e pinheiros viram palmas.
     case 'tree':
-      s = treeSprite(prop.seed % 7);
+      s = cactusSprite(prop.seed % 7);
       break;
     case 'pine':
-      s = pineSprite(prop.seed % 7);
+      s = pricklySprite(prop.seed % 7);
       break;
     case 'bush':
       s = bushSprite(prop.seed % 7);

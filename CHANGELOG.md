@@ -10,6 +10,13 @@ do meio (0.**3**.0).
 
 ## [Não lançado]
 
+### Alterado
+
+- **Cidade de estrada no deserto.** Os personagens agora são carrinhos (faróis como olhos, grade como boca), com
+  rodas que giram ao andar, fumacinha quando trabalham, bandeirinha na antena quando precisam de você e giroflex na
+  cor do crachá nos subagentes. O gramado virou areia com pedrinhas, as árvores viraram saguaros e palmas, e as salas
+  ganharam cores de adobe, terracota e turquesa.
+
 ## [1.0.11] - 2026-12-16
 
 ### Adicionado
