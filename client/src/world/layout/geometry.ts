@@ -1,5 +1,5 @@
 // Geometria do prédio: mapeamento de slots, colunas e retângulos. Puro e testável.
-import { BUILDING_H, COL_W, coreCols, CORRIDOR_H, CORRIDOR_Y, NORTH_Y, ROOM_H, SOUTH_Y, TILE } from '../constants';
+import { BUILDING_H, COL_W, coreCols, CORRIDOR_H, CORRIDOR_Y, NORTH_Y, ROOM_H, ROOM_INSET, ROOM_W, SOUTH_Y, TILE } from '../constants';
 import type { TileRect } from './types';
 
 export type Side = 'north' | 'south';
@@ -14,9 +14,9 @@ export function slotSide(slot: number): Side {
   return Math.max(0, slot) % 2 === 0 ? 'north' : 'south';
 }
 
-/** Retângulo (tiles) de uma sala em uma coluna/lado. */
+/** Retângulo (tiles) de uma sala (prédio) em uma coluna/lado, recuado do beco entre vizinhos. */
 export function cellRect(col: number, side: Side): TileRect {
-  return { x: col * COL_W, y: side === 'north' ? NORTH_Y : SOUTH_Y, w: COL_W, h: ROOM_H };
+  return { x: col * COL_W + ROOM_INSET, y: side === 'north' ? NORTH_Y : SOUTH_Y, w: ROOM_W, h: ROOM_H };
 }
 
 export function slotRect(slot: number): TileRect {

@@ -16,6 +16,9 @@ do meio (0.**3**.0).
   rodas que giram ao andar, fumacinha quando trabalham, bandeirinha na antena quando precisam de você e giroflex na
   cor do crachá nos subagentes. O gramado virou areia com pedrinhas, as árvores viraram saguaros e palmas, e as salas
   ganharam cores de adobe, terracota e turquesa.
+- **Rua principal.** O escritório deixou de ser um prédio só: cada sala é um prédio separado por becos de areia, e
+  o corredor virou uma rua asfaltada com calçadas e faixa central. Terrenos vagos ficam abertos para a rua. As salas
+  fixas viraram Prefeitura, Lanchonete, Posto e Drive-in.
 
 ## [1.0.11] - 2026-12-16
 

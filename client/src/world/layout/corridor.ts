@@ -1,4 +1,5 @@
-// Corredor que atravessa o prédio de oeste a leste, com bebedouros, bancos e plantas.
+// Rua principal da cidade (antigo corredor): atravessa de oeste a leste entre os prédios, com calçadas,
+// faixa central tracejada, bebedouros, bancos e plantas.
 import { COL_W, coreCols, CORRIDOR_H, CORRIDOR_Y } from '../constants';
 import { AreaBuilder } from './builder';
 import type { AreaLayout } from './types';
@@ -10,18 +11,16 @@ export const ENTRANCE_ROW = CORRIDOR_Y + 2;
 
 const TALL = ['ficus', 'palm', 'monstera', 'bonsai'] as const;
 const SMALL = ['fern', 'succulent', 'flower'] as const;
-/** Passadeira: uma família de cor só (azul-acinzentado discreto), com leve variação de tom. */
-const RUNNERS = ['#8b9bb0', '#8597ab', '#909fb3'] as const;
 
 export function layoutCorridor(cols: number): AreaLayout {
   const w = cols * COL_W;
   const b = new AreaBuilder(CORRIDOR_ID, 'corridor', { x: 0, y: CORRIDOR_Y, w, h: CORRIDOR_H });
-  b.floor('concrete', 0, 0, w, CORRIDOR_H, 501);
-  // fachadas de vidro nas pontas do corredor (entrada principal a oeste)
-  for (let ly = 0; ly < CORRIDOR_H; ly++) {
-    if (CORRIDOR_Y + ly !== ENTRANCE_ROW) b.furn('glass_partition', 0, ly, ly === 0 || ly === CORRIDOR_H - 1 ? 'end' : 'v', { order: 0.1 });
-    b.furn('glass_partition', w - 1, ly, ly === 0 || ly === CORRIDOR_H - 1 ? 'end' : 'v', { order: 0.1 });
-  }
+  // calçadas junto às fachadas e asfalto no meio, com a faixa central tracejada
+  b.floor('sidewalk', 0, 0, w, 1, 501);
+  b.floor('street', 0, 1, w, 1, 502);
+  b.floor('street_line', 0, 2, w, 1, 503);
+  b.floor('street', 0, 3, w, 1, 504);
+  b.floor('sidewalk', 0, CORRIDOR_H - 1, w, 1, 505);
   b.walk(1, 0, w - 2, CORRIDOR_H);
 
   const core = coreCols();
@@ -51,8 +50,6 @@ export function layoutCorridor(cols: number): AreaLayout {
     }
     // planta alta onde as paredes das salas se encontram (uma coluna sim, outra não)
     if (!last && c % 2 === 1) b.furn('plant_tall', x + 15, 4, TALL[(c + 1) % TALL.length], { order: 0.5 });
-    // passadeira estreita (um trecho por coluna), centrada no corredor
-    b.rug(x + 2, 1.95, COL_W - 4, 1.1, RUNNERS[c % RUNNERS.length], 502 + c);
     // pontos de conversa no meio do corredor
     b.spot('talk', x + 5, 2, 'right', { group: `talk:corredor:${c}`, dx: -1 });
     b.spot('talk', x + 6, 2, 'left', { group: `talk:corredor:${c}`, dx: 1 });

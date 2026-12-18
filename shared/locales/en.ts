@@ -964,10 +964,10 @@ export const EN: Readonly<Record<string, string>> = {
   "Sem atividade ainda": "No activity yet",
 
   // client/src/world/render/overlay.ts
-  "Recepção": "Reception",
-  "Banheiros": "Restrooms",
-  "Copa": "Kitchen",
-  "Lounge": "Lounge",
+  "Prefeitura": "Town Hall",
+  "Posto": "Gas Station",
+  "Lanchonete": "Diner",
+  "Drive-in": "Drive-in",
 
   // client/src/world/sim/shell.ts
   "Monitorando um processo": "Monitoring a process",

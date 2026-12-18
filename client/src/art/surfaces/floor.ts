@@ -161,6 +161,16 @@ function paintTile(b: PixelBuf, kind: FloorKind, tx: number, ty: number, o: Floo
       }
       break;
     }
+    case 'street_line': {
+      const n = noise(tx * TILE, ty * TILE, 64, o.seed + 9);
+      const col = mix('#4b4f58', '#565a63', n);
+      b.rect(0, 0, TILE, TILE, col);
+      for (let i = 0; i < 10; i++) b.set(Math.floor(r(i) * TILE), Math.floor(r(i + 30) * TILE), r(i + 60) < 0.5 ? '#5f636c' : '#43464e');
+      // traço amarelo de 8 px a cada tile, no meio da faixa
+      b.rect(4, 7, 8, 2, '#f2c14e');
+      b.hline(4, 11, 7, '#f7d679');
+      break;
+    }
     case 'street': {
       const n = noise(tx * TILE, ty * TILE, 64, o.seed + 9);
       const col = mix('#4b4f58', '#565a63', n);

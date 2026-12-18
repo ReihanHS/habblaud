@@ -159,7 +159,7 @@ describe('vida social', () => {
     if (a.wins + a.losses > 0) {
       expect(w.coins('ana')).not.toBe(START_COINS.main);
       expect(sim.social.events.at(-1)?.text).toMatch(/jokenpô/);
-      expect(['Recepção', 'Copa', 'Lounge']).toContain(sim.social.events.at(-1)?.place);
+      expect(['Prefeitura', 'Lanchonete', 'Drive-in']).toContain(sim.social.events.at(-1)?.place);
     }
     // a roda acabou: nenhum lugar fica preso a ela
     for (const s of sim.spots.all()) expect(sim.spots.ownerOf(s.id)?.startsWith('g:') ?? false).toBe(false);

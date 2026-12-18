@@ -912,10 +912,10 @@ export const FR: Readonly<Record<string, string>> = {
   "Sem atividade ainda": "Pas encore d'activité",
 
   // client/src/world/render/overlay.ts
-  "Recepção": "Accueil",
-  "Banheiros": "Toilettes",
-  "Copa": "Cuisine",
-  "Lounge": "Salon",
+  "Prefeitura": "Mairie",
+  "Posto": "Station-service",
+  "Lanchonete": "Snack-bar",
+  "Drive-in": "Drive-in",
 
   // client/src/world/sim/shell.ts
   "Monitorando um processo": "Surveille un processus",

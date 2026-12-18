@@ -4,8 +4,15 @@ import type { CoreLayout } from './api';
 
 export { TILE };
 
-/** Largura de uma coluna do prédio (uma sala ao norte + uma ao sul). */
-export const COL_W = 16;
+/**
+ * Largura de uma coluna da cidade (um prédio ao norte + um ao sul da rua principal). Cada prédio tem
+ * ROOM_W tiles e fica recuado ROOM_INSET tiles de cada lado: sobra um beco de areia entre vizinhos.
+ */
+export const COL_W = 18;
+/** Largura de um prédio (sala) em tiles. */
+export const ROOM_W = 16;
+/** Recuo de cada prédio dentro da sua coluna (tiles). */
+export const ROOM_INSET = (COL_W - ROOM_W) / 2;
 /** Altura de uma sala: 2 linhas de face da parede norte + 9 de piso + 1 de parede sul. */
 export const ROOM_H = 12;
 /** Altura do corredor que corta o prédio de leste a oeste. */
