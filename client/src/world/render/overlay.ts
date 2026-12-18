@@ -50,10 +50,10 @@ const OVERVIEW_PER_ROOM = 1;
 const OVERVIEW_TOTAL = 4;
 
 const CORE_NAMES: Record<string, string> = {
-  'core:recepcao': tr('Recepção'),
-  'core:banheiros': tr('Banheiros'),
-  'core:copa': tr('Copa'),
-  'core:lounge': tr('Lounge'),
+  'core:recepcao': tr('Prefeitura'),
+  'core:banheiros': tr('Posto'),
+  'core:copa': tr('Lanchonete'),
+  'core:lounge': tr('Drive-in'),
 };
 
 /** 'shell' = espera de shell: balão escuro de terminal com texto verde. 'say' = fala das rodas (papo, torcida, apostas). */

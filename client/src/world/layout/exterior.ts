@@ -140,7 +140,7 @@ export function slotShell(slot: number, lastColumn: boolean): SlotShell {
   const windows: WallItemPlacement[] = [];
   const floors: FloorPatch[] = [];
   const props: ExteriorProp[] = [];
-  const W = COL_W * TILE;
+  const W = rect.w * TILE;
   const T = (n: number) => n * TILE;
   const seed = () => Math.floor(rng() * 1e9);
   /** Deck de madeira com borda de pedra (tiles locais). */
@@ -150,13 +150,7 @@ export function slotShell(slot: number, lastColumn: boolean): SlotShell {
   };
 
   if (side === 'north') {
-    // fachada com janelas fechando o corredor (linhas 10–11)
-    const fy = (CORRIDOR_Y - 2) * TILE;
-    walls.push({ kind: 'face', x: x0, y: fy, w: W, style: EXTERIOR_WALL });
-    [3, 8, 13].forEach((cx, i) =>
-      windows.push({ id: `shell:${slot}:janela${i}`, kind: 'window', cx: x0 + cx * TILE, baseY: CORRIDOR_Y * TILE, on: 'face', order: 0 }),
-    );
-    if (lastColumn) walls.push({ kind: 'cap', x: x0 + W - TILE / 2, y: fy, w: TILE / 2, h: 2 * TILE, style: EXTERIOR_WALL });
+    // terreno vago: aberto para a rua principal (sem fachada), com o deck no meio
     // caminho do gramado até o deck, deck no meio e canteiros sob as janelas
     floors.push({ kind: 'sidewalk', x: x0 + T(7), y: T(rect.y), w: T(2), h: T(3), seed: slot });
     deck(3, 3, 10, 5);
@@ -171,8 +165,6 @@ export function slotShell(slot: number, lastColumn: boolean): SlotShell {
     props.push({ kind: 'bush', x: x0 + T(15) - 8, y: T(rect.y + 8), seed: seed(), slot });
   } else {
     // mureta externa fechando o corredor (linha 17) e jardim abaixo, ligado à calçada da rua
-    walls.push({ kind: 'south', x: x0, y: SOUTH_Y * TILE, w: W, style: EXTERIOR_WALL });
-    if (lastColumn) walls.push({ kind: 'cap', x: x0 + W - TILE / 2, y: SOUTH_Y * TILE, w: TILE / 2, h: TILE, style: EXTERIOR_WALL });
     floors.push({ kind: 'sidewalk', x: x0 + T(7), y: T(rect.y + 1), w: T(2), h: T(rect.h - 1), seed: slot });
     // trecho entre a fachada e a calçada: só existe enquanto o slot está vazio (a cerca viva fecha)
     props.push({ kind: 'paving', x: x0 + T(7), y: T(BUILDING_H), seed: slot, slot });

@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { FURNITURE, TILE, type FurnitureKind, type RoomTheme } from '../../art/api';
-import { BUILDING_H, COL_W, CORRIDOR_Y, setCoreLayout, SOUTH_Y } from '../constants';
+import { BUILDING_H, COL_W, CORRIDOR_Y, ROOM_INSET, ROOM_W, setCoreLayout, SOUTH_Y } from '../constants';
 import { assembleBuilding, coreAreas } from './building';
 import { columnsFor, slotAt, slotColumn, slotRect, slotSide } from './geometry';
 import { layoutProjectRoom, roomVariant } from './room';
@@ -37,7 +37,9 @@ describe('mapeamento de slots', () => {
   it('retângulos das salas não se sobrepõem e respeitam o corredor', () => {
     const a = slotRect(0);
     const b = slotRect(1);
-    expect(a).toEqual({ x: 2 * COL_W, y: 0, w: COL_W, h: 12 });
+    // cada prédio fica recuado na sua coluna, deixando um beco entre vizinhos
+    expect(a).toEqual({ x: 2 * COL_W + ROOM_INSET, y: 0, w: ROOM_W, h: 12 });
+    expect(ROOM_W).toBeLessThan(COL_W);
     expect(b.y).toBe(SOUTH_Y);
     expect(a.y + a.h).toBe(CORRIDOR_Y);
     expect(b.y + b.h).toBe(BUILDING_H);
@@ -152,7 +154,9 @@ describe('layout do prédio', () => {
     expect(ext.bounds.x).toBeLessThan(0);
     expect(ext.bounds.x + ext.bounds.w).toBeGreaterThan(cols * COL_W);
     const shell = slotShell(5, true);
-    expect(shell.walls.length).toBeGreaterThan(0);
+    // terreno vago: aberto para a rua principal, sem fachada
+    expect(shell.walls).toEqual([]);
+    expect(shell.floors.length).toBeGreaterThan(0);
     expect(shell.props.every((p) => p.slot === 5)).toBe(true);
   });
 });
@@ -252,7 +256,7 @@ describe('núcleo compacto', () => {
     expect(slotColumn(0)).toBe(1);
     expect(slotAt(1, 'south')).toBe(1);
     expect(columnsFor([])).toBe(2);
-    expect(slotRect(0)).toEqual({ x: COL_W, y: 0, w: COL_W, h: 12 });
+    expect(slotRect(0)).toEqual({ x: COL_W + ROOM_INSET, y: 0, w: ROOM_W, h: 12 });
   });
 
   it('o lounge tem copa, TV e mesinhas, e nada de banheiro', () => {

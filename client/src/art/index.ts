@@ -21,7 +21,8 @@ import {
   type WallStyle,
 } from './api';
 import { appearanceFromSeed as appearanceFromSeedPure, appearanceKey } from './character/appearance';
-import { CHAR_H, CHAR_W, POSE_DURATION, POSE_FRAMES, isSeated, renderCharacter } from './character/render';
+import { renderCar } from './character/car';
+import { CHAR_H, CHAR_W, POSE_DURATION, POSE_FRAMES, isSeated } from './character/render';
 import { Cache } from './core/cache';
 import { shade } from './core/color';
 import { PixelBuf } from './core/pixbuf';
@@ -91,16 +92,16 @@ export function characterSprite(req: CharacterFrameRequest): Sprite {
   const frame = ((Math.floor(req.frame) % n) + n) % n;
   const seated = isSeated(req.pose, req.seated);
   const key = `${keyOf(req.appearance)}|${req.dir}|${req.pose}|${frame}|${req.held ?? 'none'}|${seated ? 1 : 0}|${req.costume ?? 'none'}`;
-  return charCache.get(key, () => toSprite(renderCharacter({ ...req, frame, seated })));
+  return charCache.get(key, () => toSprite(renderCar({ ...req, frame, seated })));
 }
 
 export function avatarCanvas(seed: number, opts: { look?: 'f' | 'm'; sub?: boolean; scale?: number; parts?: AppearanceParts } = {}): HTMLCanvasElement {
   const scale = Math.max(1, Math.round(opts.scale ?? 3));
   const key = `${seed}|${opts.look ?? '-'}|${opts.sub ? 1 : 0}|${scale}|${partsKey(opts.parts)}`;
   return avatarCache.get(key, () => {
-    const s = renderCharacter({ appearance: appearanceFromSeedPure(seed, opts), dir: 'down', pose: 'stand', frame: 0 });
-    // Busto: cabeça + ombros (20x20 a partir do topo do cabelo).
-    const crop = s.buf.crop(2, 2, CHAR_W - 4, 20);
+    const s = renderCar({ appearance: appearanceFromSeedPure(seed, opts), dir: 'down', pose: 'stand', frame: 0 });
+    // Retrato: o carrinho de frente (20x20 centrado na carroceria).
+    const crop = s.buf.crop(2, 11, CHAR_W - 4, 20);
     const out = new PixelBuf(crop.w * scale, crop.h * scale);
     for (let y = 0; y < out.h; y++) {
       for (let x = 0; x < out.w; x++) {

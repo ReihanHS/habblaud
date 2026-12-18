@@ -1,7 +1,8 @@
 // Núcleo do prédio (colunas 0 e 1): recepção com elevadores, banheiros, copa e lounge. Compacto (coluna 0): recepção e
 // um lounge com copa.
 import type { WallStyle } from '../../art/api';
-import { COL_W, NORTH_Y, ROOM_H, SOUTH_Y, TILE } from '../constants';
+import { NORTH_Y, ROOM_H, SOUTH_Y, TILE } from '../constants';
+import { cellRect } from './geometry';
 import { AreaBuilder, SEATED_SORT_BIAS } from './builder';
 import type { AreaLayout } from './types';
 
@@ -24,7 +25,7 @@ export const CORE_WALLS = {
 export const ELEVATOR_CX = [3, 6.5] as const;
 
 export function layoutReception(): AreaLayout {
-  const b = new AreaBuilder(RECEPTION_ID, 'reception', { x: 0, y: NORTH_Y, w: COL_W, h: ROOM_H });
+  const b = new AreaBuilder(RECEPTION_ID, 'reception', cellRect(0, 'north'));
   const wall = CORE_WALLS.reception;
   b.floor('marble', 0, 0, 16, 12, 101);
   b.rug(1.5, 2.2, 6.5, 2.6, '#3d5a80', 102);
@@ -73,7 +74,7 @@ export function layoutReception(): AreaLayout {
 }
 
 export function layoutRestroom(): AreaLayout {
-  const b = new AreaBuilder(RESTROOM_ID, 'restroom', { x: 0, y: SOUTH_Y, w: COL_W, h: ROOM_H });
+  const b = new AreaBuilder(RESTROOM_ID, 'restroom', cellRect(0, 'south'));
   const wall = CORE_WALLS.restroom;
   b.floor('tile_white', 0, 0, 16, 12, 201);
   // tapetinho só na frente das pias (nada de tapete grande no meio do banheiro)
@@ -85,7 +86,7 @@ export function layoutRestroom(): AreaLayout {
   b.cap(15.5, 0, 0.5, 12, wall);
   b.walk(1, 2, 14, 9);
   b.walk(7, 0, 2, 2);
-  b.area.door = { x: 7, y: SOUTH_Y, w: 2, h: 2 };
+  b.area.door = { x: b.x0 + 7, y: SOUTH_Y, w: 2, h: 2 };
 
   // pias com espelho
   for (let i = 0; i < 3; i++) {
@@ -117,7 +118,7 @@ export function layoutRestroom(): AreaLayout {
 }
 
 export function layoutCafe(): AreaLayout {
-  const b = new AreaBuilder(CAFE_ID, 'cafe', { x: COL_W, y: NORTH_Y, w: COL_W, h: ROOM_H });
+  const b = new AreaBuilder(CAFE_ID, 'cafe', cellRect(1, 'north'));
   const wall = CORE_WALLS.cafe;
   b.floor('tile_check', 0, 0, 16, 12, 301);
   // frontão de mármore atrás da bancada + parede clara com janelas
@@ -188,7 +189,7 @@ export function layoutCafe(): AreaLayout {
 }
 
 export function layoutLounge(): AreaLayout {
-  const b = new AreaBuilder(LOUNGE_ID, 'lounge', { x: COL_W, y: SOUTH_Y, w: COL_W, h: ROOM_H });
+  const b = new AreaBuilder(LOUNGE_ID, 'lounge', cellRect(1, 'south'));
   const wall = CORE_WALLS.lounge;
   b.floor('wood', 0, 0, 16, 12, 401);
   b.rug(1.5, 3.2, 7, 5.2, '#4f8a5b', 402);
@@ -201,7 +202,7 @@ export function layoutLounge(): AreaLayout {
   b.cap(15.5, 0, 0.5, 12, wall);
   b.walk(1, 2, 14, 9);
   b.walk(7, 0, 3, 2);
-  b.area.door = { x: COL_W + 7, y: SOUTH_Y, w: 3, h: 2 };
+  b.area.door = { x: b.x0 + 7, y: SOUTH_Y, w: 3, h: 2 };
 
   b.wall('tv', 4.5, undefined, { order: 0.4 });
   b.wall('painting', 1.75, undefined, { order: 0.5 });
@@ -250,7 +251,7 @@ export function layoutLounge(): AreaLayout {
 
 /** Núcleo compacto: lounge com copa no lugar dos banheiros (mesmo id do lounge: TV e rodas de conversa continuam). */
 export function layoutBreakRoom(): AreaLayout {
-  const b = new AreaBuilder(LOUNGE_ID, 'lounge', { x: 0, y: SOUTH_Y, w: COL_W, h: ROOM_H });
+  const b = new AreaBuilder(LOUNGE_ID, 'lounge', cellRect(0, 'south'));
   const wall = CORE_WALLS.lounge;
   b.floor('wood', 0, 0, 16, 12, 401);
   b.rug(1.6, 5.3, 3.8, 4.6, '#b98a5e', 402);
@@ -263,7 +264,7 @@ export function layoutBreakRoom(): AreaLayout {
   b.cap(15.5, 0, 0.5, 12, wall);
   b.walk(1, 2, 14, 9);
   b.walk(7, 0, 3, 2);
-  b.area.door = { x: 7, y: SOUTH_Y, w: 3, h: 2 };
+  b.area.door = { x: b.x0 + 7, y: SOUTH_Y, w: 3, h: 2 };
 
   b.furn('fridge', 1, 2, undefined, { order: 0.2 });
   b.spot('fridge', 1, 3, 'up', { dy: -3 });

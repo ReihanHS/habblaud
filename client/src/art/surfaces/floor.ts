@@ -131,34 +131,44 @@ function paintTile(b: PixelBuf, kind: FloorKind, tx: number, ty: number, o: Floo
       break;
     }
     case 'grass': {
-      const g = ramp('#6cab57', 0.045);
+      // Tema deserto: o "gramado" externo vira areia vermelha com pedrinhas e moitas secas.
+      const g = ramp('#d9a46a', 0.04);
       const n = noise(tx * TILE, ty * TILE, 48, o.seed + 5);
       const base = mix(g.dk, g.lt, n);
       b.rect(0, 0, TILE, TILE, base);
       for (let i = 0; i < 12; i++) {
         const x = Math.floor(r(i) * TILE);
         const y = Math.floor(r(i + 20) * TILE);
-        const c = r(i + 40) < 0.5 ? shade(base, 0.05) : shade(base, -0.05);
-        b.set(x, y, c);
-        if (r(i + 60) < 0.5) b.set(x, y - 1, shade(c, 0.03));
+        b.set(x, y, r(i + 40) < 0.5 ? shade(base, 0.06) : shade(base, -0.07));
       }
-      for (let i = 0; i < 2; i++) {
-        const x = 2 + Math.floor(r(i + 80) * 12);
-        const y = 3 + Math.floor(r(i + 90) * 11);
-        b.set(x, y, g.dd);
-        b.set(x - 1, y - 1, g.dk);
-        b.set(x + 1, y - 1, g.dk);
-        b.set(x, y - 2, g.lt);
+      if (r(80) < 0.35) {
+        // pedrinha
+        const x = 2 + Math.floor(r(81) * 12);
+        const y = 3 + Math.floor(r(82) * 11);
+        b.set(x, y, '#a7795a');
+        b.set(x + 1, y, '#8a5f45');
+        b.set(x, y - 1, '#c79a76');
       }
-      if (r(99) < 0.12) {
+      if (r(99) < 0.1) {
+        // moita seca
         const fx = 3 + Math.floor(r(100) * 10);
-        const fy = 3 + Math.floor(r(101) * 10);
-        const fc = ['#ffffff', '#f7d154', '#f28fb0', '#b9a2f0'][Math.floor(r(102) * 4)];
+        const fy = 4 + Math.floor(r(101) * 9);
+        const fc = '#8f8a52';
         b.set(fx, fy, fc);
-        b.set(fx + 1, fy, fc);
-        b.set(fx, fy - 1, fc);
-        b.set(fx + 1, fy + 1, '#f2c14e');
+        b.set(fx - 1, fy - 1, fc);
+        b.set(fx + 1, fy - 1, fc);
+        b.set(fx, fy - 2, '#a9a466');
       }
+      break;
+    }
+    case 'street_line': {
+      const n = noise(tx * TILE, ty * TILE, 64, o.seed + 9);
+      const col = mix('#4b4f58', '#565a63', n);
+      b.rect(0, 0, TILE, TILE, col);
+      for (let i = 0; i < 10; i++) b.set(Math.floor(r(i) * TILE), Math.floor(r(i + 30) * TILE), r(i + 60) < 0.5 ? '#5f636c' : '#43464e');
+      // traço amarelo de 8 px a cada tile, no meio da faixa
+      b.rect(4, 7, 8, 2, '#f2c14e');
+      b.hline(4, 11, 7, '#f7d679');
       break;
     }
     case 'street': {
